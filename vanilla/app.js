@@ -22,7 +22,7 @@ const quizContainerEl = document.getElementById('quiz-container');
 // Fetch questions
 async function loadQuestions() {
     try {
-        const response = await fetch('questions.json');
+        const response = await fetch('vanilla/questions.json');
         questions = await response.json();
         // Shuffle questions
         questions = questions.sort(() => 0.5 - Math.random());
