@@ -1,0 +1,133 @@
+Sr. No.,Chapter,Sub-Chapter,Syntax (MongoDB Shell Command),Explanation
+1,Databases/Collections,Setup,use <databaseName>,Switches to the database. Creates it if it doesn't exist upon first data insertion.
+2,Databases/Collections,Setup,show dbs,Lists all databases available on the MongoDB server.
+3,Databases/Collections,Setup,"db.createCollection(""users"")","Explicitly creates the ""users"" collection. (Often created automatically)."
+4,Databases/Collections,Setup,show collections,Lists all collections in the current database.
+5,Databases/Collections,Maintenance,db.dropDatabase(),Deletes the current database. (CAUTION: Irreversible)
+6,Databases/Collections,Maintenance,db.users.drop(),"Deletes the ""users"" collection. (CAUTION: Irreversible)"
+7,C/R/U/D (Basic),Create (C),"db.posts.insertOne({title: ""Intro"", author: ""A""})",Inserts a single document.
+8,C/R/U/D (Basic),Create (C),"db.posts.insertMany([{t: ""P1""}, {t: ""P2""}])",Inserts an array of multiple documents.
+9,C/R/U/D (Basic),Read (R),db.posts.find(),Retrieves all documents in the collection.
+10,C/R/U/D (Basic),Read (R),"db.posts.findOne({author: ""A""})",Retrieves only the first document matching the filter.
+11,C/R/U/D (Basic),Update (U),"db.posts.updateOne({title: ""Intro""}, {$set: {status: ""Draft""}})",Updates the first document matching the filter.
+12,C/R/U/D (Basic),Update (U),"db.posts.updateMany({}, {$set: {version: 1}})",Updates all documents (since the filter is empty {}).
+13,C/R/U/D (Basic),Delete (D),"db.posts.deleteOne({status: ""Draft""})",Deletes the first document matching the filter.
+14,C/R/U/D (Basic),Delete (D),"db.posts.deleteMany({author: ""A""})",Deletes all documents matching the filter.
+15,C/R/U/D (Basic),Delete (D),db.posts.deleteMany({}),Deletes ALL documents in the collection.
+16,Read (Find Cases),All Possible Cases,db.users.find(),Finds all documents (no filter).
+17,Read (Find Cases),All Possible Cases,db.users.find({age: 30}),Finds documents where age is exactly 30 (implicit $eq).
+18,Read (Find Cases),Projection,"db.users.find({age: 30}, {name: 1, email: 1, _id: 0})","Finds by filter, but only includes name and email (excluding _id)."
+19,Read (Find Cases),Sorting,db.users.find({}).sort({age: -1}),Sorts results by age in descending order (-1).
+20,Read (Find Cases),Limit/Skip,db.users.find({}).skip(10).limit(5),"Skips the first 10, then limits to 5 documents (for pagination)."
+21,Query Operators (Comparison),$eq (Equal),db.items.find({price: {$eq: 10}}),Finds documents where price equals 10.
+22,Query Operators (Comparison),$ne (Not Equal),db.items.find({price: {$ne: 10}}),Finds documents where price is not equal to 10.
+23,Query Operators (Comparison),$gt (Greater Than),db.items.find({qty: {$gt: 50}}),Finds documents where qty is greater than 50.
+24,Query Operators (Comparison),$gte (Greater Than/Equal),db.items.find({qty: {$gte: 50}}),Finds documents where qty is greater than or equal to 50.
+25,Query Operators (Comparison),$lt (Less Than),db.items.find({qty: {$lt: 100}}),Finds documents where qty is less than 100.
+26,Query Operators (Comparison),$lte (Less Than/Equal),db.items.find({qty: {$lte: 100}}),Finds documents where qty is less than or equal to 100.
+27,Query Operators (Logical),$or,"db.items.find({$or: [{qty: {$lt: 5}}, {price: {$gt: 20}}]})",Finds documents where either condition is true.
+28,Query Operators (Logical),$and,"db.items.find({$and: [{qty: {$gt: 5}}, {price: {$lt: 10}}]})",Finds documents where both conditions are true (often implicit in standard query).
+29,Query Operators (Logical),$not,db.items.find({price: {$not: {$gt: 20}}}),Finds documents where price is not greater than 20.
+30,Query Operators (Logical),$nor,"db.items.find({$nor: [{qty: 10}, {price: 5}]})",Finds documents where neither condition is true.
+31,Query Operators (Array/Elem),$in,"db.products.find({size: {$in: [""S"", ""M""]}})",Finds documents where size value is one of the values in the array.
+32,Query Operators (Array/Elem),$nin (Not In),"db.products.find({size: {$nin: [""S"", ""M""]}})",Finds documents where size value is none of the values in the array.
+33,Query Operators (Array/Elem),$all,"db.products.find({tags: {$all: [""sale"", ""red""]}})",Finds documents where the tags array contains all the specified elements.
+34,Query Operators (Array/Elem),$size,db.products.find({tags: {$size: 3}}),Finds documents where the tags array has exactly 3 elements.
+35,Query Operators (Array/Elem),$elemMatch,"db.stores.find({invent: {$elemMatch: {name: ""itemA"", qty: {$gte: 5}}})","Finds documents where the invent array has at least 
+one element matching all specified conditions."
+36,Query Operators (Regex),Basic Match,db.products.find({name: /laptop/}),"Finds documents where name contains ""laptop"" (case-sensitive)."
+37,Query Operators (Regex),Case Insensitive,db.products.find({name: /laptop/i}),"Finds documents where name contains ""laptop"" (case-insensitive)."
+38,Query Operators (Regex),Starts With,db.products.find({name: /^MacBook/}),"Finds documents where name starts with ""MacBook""."
+39,Query Operators (Regex),Ends With,db.products.find({name: /Pro$/}),"Finds documents where name ends with ""Pro""."
+40,Query Operators (Regex),Using $regex,"db.products.find({name: {$regex: ""laptop"", $options: ""i""}})",Finds using the explicit $regex operator with options.
+41,Update Operators (Field),$set,"db.users.updateOne({name: ""A""}, {$set: {age: 30}})",Sets a field's value; creates the field if it doesn't exist.
+42,Update Operators (Field),$unset,"db.users.updateOne({name: ""A""}, {$unset: {age: """"}})",Removes the specified field from the document.
+43,Update Operators (Field),$rename,"db.users.updateOne({name: ""A""}, {$rename: {age: ""yearsOld""}})",Renames a field from age to yearsOld.
+44,Update Operators (Numeric),$inc,"db.products.updateOne({_id: 1}, {$inc: {qty: 2}})",Increments the qty field by 2.
+45,Update Operators (Numeric),$mul,"db.products.updateOne({_id: 1}, {$mul: {price: 0.8}})",Multiplies the price field by 0.8 (20% discount).
+46,Update Operators (Numeric),$min,"db.products.updateOne({_id: 1}, {$min: {lowPrice: 50}})",Updates lowPrice only if the new value (50) is less than the current value.
+47,Update Operators (Numeric),$max,"db.products.updateOne({_id: 1}, {$max: {highPrice: 150}})",Updates highPrice only if the new value (150) is greater than the current value.
+48,Update Operators (Date/Misc),$currentDate (Date),"db.logs.updateOne({_id: 1}, {$currentDate: {lastModified: true}})",Sets lastModified to the current datetime (as a BSON Date).
+49,Update Operators (Date/Misc),$currentDate (Timestamp),"db.logs.updateOne({_id: 1}, 
+{$currentDate: {lastModified: {$type: ""timestamp""}}})",Sets lastModified to the current datetime (as a BSON Timestamp).
+50,Update Operators (Date/Misc),$setOnInsert,"db.users.updateOne({_id: 1}, {$set: {name: ""A""}, 
+$setOnInsert: {dateJoined: new Date()}}, {upsert: true})",Sets dateJoined only if a new document is inserted (upsert: true).
+51,Update Operators (Other),$pop (1),"db.users.updateOne({_id: 1}, {$pop: {scores: 1}})",Removes the last element from the scores array.
+52,Update Operators (Other),$pop (-1),"db.users.updateOne({_id: 1}, {$pop: {scores: -1}})",Removes the first element from the scores array.
+53,Array Operators,$push (Single),"db.users.updateOne({_id: 1}, {$push: {tags: ""new""}})","Appends the value ""new"" to the tags array."
+54,Array Operators,$push ($each),"db.users.updateOne({_id: 1}, {$push: {tags: {$each: [""A"", ""B""]}}})",Appends multiple values to the array.
+55,Array Operators,$push ($slice),"db.users.updateOne({_id: 1}, {$push: {log: {$each: [1, 2, 3], $slice: -5}}})","Appends, but limits the array size to the last 5 elements."
+56,Array Operators,$addToSet,"db.users.updateOne({_id: 1}, {$addToSet: {uniqueTags: ""A""}})","Adds ""A"" to the array only if it doesn't already exist (prevents duplicates)."
+57,Array Operators,$addToSet ($each),"db.users.updateOne({_id: 1}, {$addToSet: {uniqueTags: {$each: [""A"", ""B""]}}})",Adds multiple unique values to the array.
+58,Array Operators,$pull,"db.users.updateOne({_id: 1}, {$pull: {tags: ""old""}})","Removes all occurrences of the specific value ""old"" from the array."
+59,Array Operators,$pullAll,"db.users.updateOne({_id: 1}, {$pullAll: {tags: [""old1"", ""old2""]}})",Removes all instances of all specified values from the array.
+60,Array Positional Operators,$ (First Match),"db.users.updateOne({""grades.score"": 80}, 
+{$set: {""grades.$.status"": ""Excellent""}})",Updates the status of the first element in the grades array that matches the filter.
+61,Array Positional Operators,$[] (All Elements),"db.users.updateMany({}, {$inc: {""grades.$[].score"": 5}})",Increments the score field for all elements in the grades array of all documents.
+62,Array Positional Operators,$[] (Filtered),"db.users.updateMany({}, {$set: {""grades.$[elem].status"": ""Passed""}}, 
+{arrayFilters: [{""elem.score"": {$gte: 60}}]})","Updates status to ""Passed"" only for elements where score is ≥60 using arrayFilters."
+63,Document Replacement,replaceOne,"db.users.replaceOne({_id: 1}, {username: ""newuser"", lastLogin: new Date()})",Replaces the entire document matching the filter with the new document (keeps _id).
+64,Date Querying,$gte/ISODate,"db.logs.find({createdAt: {$gte: ISODate(""2025-10-01T00:00:00Z"")}",Finds documents created on or after a specific date.
+65,Date Querying,$lte/ISODate,"db.logs.find({createdAt: {$lte: ISODate(""2025-10-31T23:59:59Z"")}",Finds documents created on or before a specific date (end of month).
+66,Date Querying,Range,"db.logs.find({createdAt: {$gte: ISODate(""..."") , $lt: ISODate(""..."")}})",Finds documents within a specific date range.
+67,Date Aggregation,$year,"{$group: {_id: {$year: ""$dateField""}, count: {$sum: 1}}}",Extracts the year from dateField for grouping.
+68,Date Aggregation,$month,"{$group: {_id: {$month: ""$dateField""}, count: {$sum: 1}}}",Extracts the month from dateField for grouping.
+69,Date Aggregation,$dayOfWeek,"{$group: {_id: {$dayOfWeek: ""$dateField""}, count: {$sum: 1}}}","Extracts the day of the week (1=Sunday, 7=Saturday)."
+70,Data Modeling (Embedding),Concept,Embedding involves storing related data within a single document.,"E.g., Storing 10-15 comments directly in the post document."
+71,Data Modeling (Embedding),When to Use,Use for 1-to-1 or 1-to-Few relationships.,When the related data is frequently accessed together and does not grow unbounded.
+72,Data Modeling (Embedding),Benefit,Read Performance: One query retrieves all necessary data.,Faster retrieval and ensures data consistency (atomic updates to a single document).
+73,Data Modeling (Referencing),Concept,"Referencing involves storing related data in 
+separate collections, linked by an ID.","E.g., post document stores authorId, which refers to the users collection."
+74,Data Modeling (Referencing),When to Use,Use for 1-to-Many or Many-to-Many relationships.,"When related data is large, changes frequently, or the array would be unboundedly large."
+75,Data Modeling (Referencing),Benefit,Flexibility: Avoids large documents and data duplication.,Better for collections requiring frequent updates or managing large related datasets.
+76,Data Modeling (Relations),1-to-1,"Embedding is generally preferred (e.g., a user and their unique profile).",Referencing only needed if the related data is huge/rarely accessed.
+77,Data Modeling (Relations),1-to-Few,"Embedding is ideal (e.g., a book and its 5-10 reviews).",Few means the array is small and won't exceed the 16MB document size limit.
+78,Data Modeling (Relations),1-to-Many,"Referencing is required (e.g., a category to 1000s of products).","The ""Many"" side holds the reference ID to the ""One"" side."
+79,Data Modeling (Relations),Many-to-Many,"Referencing (e.g., a student enrolled in many courses, and vice versa).","Typically, a third collection (join-like) or arrays on both sides holding the reference IDs."
+80,Aggregation ($match),Stage,"{$match: {status: ""Active"", amount: {$gte: 100}}}","Filters documents to pass only those that match the criteria 
+(must be the first stage for performance)."
+81,Aggregation ($group),Stage,"{$group: {_id: ""$category"", totalSales: {$sum: ""$price""}}}",Groups documents by a field ($category) and calculates an aggregate value.
+82,Aggregation ($group),$sum (Accumulator),{$sum: 1},Calculates the total count of documents in the group.
+83,Aggregation ($group),$avg (Accumulator),"{$avg: ""$score""}",Calculates the average of the score field for documents in the group.
+84,Aggregation ($group),$min (Accumulator),"{$min: ""$price""}",Calculates the minimum value of the price field in the group.
+85,Aggregation ($group),$max (Accumulator),"{$max: ""$price""}",Calculates the maximum value of the price field in the group.
+86,Aggregation ($group),$push (Accumulator),"{$group: {_id: ""$user"", items: {$push: ""$productName""}}}",Creates an array of all product names for each user.
+87,Aggregation ($group),$addToSet (Accumulator),"{$group: {_id: ""$user"", uniqueItems: {$addToSet: ""$productName""}}}",Creates an array of unique product names for each user.
+88,Aggregation ($project),Stage,"{$project: {title: 1, author: 1, year: {$year: ""$publishDate""}}}","Selects, reshapes, or renames fields; can calculate new fields."
+89,Aggregation ($project),Exclude Field,"{$project: {content: 0, _id: 0}}",Excludes content and _id from the output.
+90,Aggregation ($sort),Stage,"{$sort: {total: -1, name: 1}}","Sorts documents: total descending (-1), then name ascending (1)."
+91,Aggregation ($limit),Stage,{$limit: 10},Restricts the number of documents passed to the next stage (Top 10).
+92,Aggregation ($skip),Stage,{$skip: 5},Skips the first 5 documents (for pagination).
+93,Aggregation ($unwind),Stage,"{$unwind: ""$tags""}","Deconstructs the tags array, creating a new document for each element."
+94,Aggregation ($unwind),Include Array Index,"{$unwind: {path: ""$items"", includeArrayIndex: ""itemIndex""}}",Deconstructs and adds an itemIndex field showing the original array index.
+95,Aggregation ($count),Stage,"{$count: ""numberOfDocuments""}",Outputs a single document with a field (numberOfDocuments) containing the count.
+96,Aggregation ($lookup) (Join),Stage,"{$lookup: {from: ""orders"", localField: ""customerId"", 
+foreignField: ""custRef"", as: ""customerOrders""}}",Performs a left outer join to the orders collection based on matching fields.
+97,Aggregation (Advanced Pipeline),$addFields,"{$addFields: {fullName: {$concat: [""$firstName"", "" "", ""$lastName""]}}}",Adds new fields to documents (similar to $project but keeps existing fields).
+98,Aggregation (Advanced Pipeline),$out,"{$out: ""newCollectionName""}",Writes the documents from the pipeline to a new collection.
+99,Aggregation (Advanced Pipeline),$facet,"{$facet: {categoryBreakdown: [...], priceRange: [...]}}","Processes documents using multiple independent 
+pipelines and outputs the results as fields in a single document."
+100,Aggregation (Array Ops),$filter,"{$project: {highScores: {$filter: 
+{input: ""$scores"", as: ""score"", cond: {$gte: [""$$score"", 90]}}}",Selectively filters elements within an array based on a condition.
+101,Aggregation (Date Ops),$dateToString,"{$project: {dateString: {$dateToString: {format: ""%Y-%m-%d"", date: ""$dateField""}}}}",Converts a BSON Date to a formatted string.
+102,Aggregation (Set Ops),$setIsSubset,"{$project: {isSubset: {$setIsSubset: [""$requiredTags"", ""$userTags""]}}}",Checks if one array is a subset of another (returns boolean).
+103,Aggregation (Conditional Ops),$cond,"{$project: {status: {$cond: {if: {$gt: [""$qty"", 100]}, then: ""High"", else: ""Low""}}}}",Performs a ternary operation (if/then/else) to set a field value.
+104,Aggregation (Type Check),$type,"{$match: {price: {$type: ""string""}}}",Finds documents where the price field's BSON type is string.
+105,Aggregation (Text Search),$text,"{$match: {$text: {$search: ""quick brown fox""}}}",Performs a text search (requires a text index on the field).
+106,Advanced Query ($exists),Field Exists,db.users.find({email: {$exists: true}}),Finds documents where the email field exists.
+107,Advanced Query ($type),BSON Type,db.users.find({_id: {$type: 7}}),Finds documents where _id is a BSON ObjectId (type 7).
+108,Advanced Query ($expr),Comparison within Document,"db.users.find({$expr: {$gt: [""$qty"", ""$reorderPoint""]}})",Allows use of aggregation expressions to compare fields within the same document.
+109,Update (Upsert),Upsert,"db.users.updateOne({name: ""B""}, {$set: {age: 25}}, {upsert: true})","If a document is not found, a new one is inserted with the query and update fields."
+110,Update (Positional Operator),$,"db.users.updateOne({""items.name"": ""pen""}, {$set: {""items.$.qty"": 5}})","Updates the quantity of the array element where the name is ""pen."""
+111,Update (Positional Operator),Array Filters,"db.users.updateMany({}, 
+{$inc: {""items.$[i].qty"": 1}}, {arrayFilters: [{""i.status"": ""new""}]})","Increments qty only for elements where status is ""new."""
+112,Index Management,Create Single Index,"db.users.createIndex({email: 1}, {unique: true})",Creates a unique index on the email field (ascending).
+113,Index Management,Create Compound Index,"db.users.createIndex({lastName: 1, firstName: 1})",Creates an index on two fields for queries that filter/sort by both.
+114,Index Management,Drop Index,"db.users.dropIndex(""email_1"")",Drops a named index (name is often fieldName_sortOrder).
+115,Index Management,List Indexes,db.users.getIndexes(),Lists all indexes defined on the collection.
+116,Performance/Explain,Query Plan,"db.users.find({age: {$gt: 30}}).explain(""executionStats"")",Returns detailed information on how the query was executed (for performance tuning).
+117,Transactions,Start,session.startTransaction(),"Starts a multi-document, multi-operation transaction (requires a replica set/sharded cluster)."
+118,Transactions,Commit,session.commitTransaction(),Makes all operations within the transaction permanent.
+119,Transactions,Abort,session.abortTransaction(),Rolls back all operations within the transaction.
+120,Transactions,Concept,"ACID properties are guaranteed for single document operations by default; 
+multi-document use explicit transactions.",Ensures data integrity across multiple operations.
